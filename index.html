@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What I Noticed on the Streets of New York</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="handwritten-layer" aria-hidden="true"></div>
+    <div class="reading-progress"><i></i></div>
+    <button class="note-fab" type="button" aria-expanded="false" aria-controls="note-panel">✎ LEAVE A NOTE</button>
+    <form class="note-panel" id="note-panel" hidden>
+      <p class="eyebrow">WHAT DID THIS PLACE REMIND YOU OF?</p>
+      <textarea maxlength="90" rows="3" placeholder="a sentence, in your own words" required></textarea>
+      <div class="note-colors" role="radiogroup" aria-label="Category color">
+        <label class="sw blue" title="Echoes"><input type="radio" name="c" value="blue" checked /><i></i></label>
+        <label class="sw red" title="Desire"><input type="radio" name="c" value="red" /><i></i></label>
+        <label class="sw yellow" title="Signals"><input type="radio" name="c" value="yellow" /><i></i></label>
+        <label class="sw green" title="Traces"><input type="radio" name="c" value="green" /><i></i></label>
+      </div>
+      <p class="note-hint">Then click anywhere on a photo to put your words there.</p>
+      <div class="note-actions"><button type="button" data-close>CANCEL</button><button type="submit">PLACE IT →</button></div>
+    </form>
+    <div class="note-toast" hidden></div>
+    <header><a href="#top">NYC / A SMALL WALK</a><a href="#route">STUY TOWN → PARSONS</a></header>
+
+    <main id="top">
+<section class="hero" data-scene="hero" data-label="OPENING / E 14TH STREET">
+  <img class="stage-bg" src="photos/east-14th-street-4th-avenue-bg.jpg" alt="" aria-hidden="true" />
+  <div class="frame" style="--ar:1.5025">
+    <img src="photos/east-14th-street-4th-avenue-full.jpg" alt="A tan apartment building on East 14th Street with a rooftop water tower, a large clock and balconies." />
+    <div class="wash"></div>
+    <button class="tag on" style="left:44.6%;top:19.5%;--w:13.5%;--h:23%;--c:#66a84e" data-steps="0" data-note="A water tank on a steel frame, painted yellow, sitting where nobody walks."><i>WATER TOWER</i></button><button class="tag on" style="left:46.2%;top:42.3%;--w:8.8%;--h:13%;--c:#f3d149" data-steps="0" data-note="The city schedules itself in the middle of the sky."><i>CLOCK</i></button><button class="tag on" style="left:80%;top:27%;--w:38%;--h:31%;--c:#17aee6" data-steps="0" data-note="Row after row of arched windows. The street is only the bottom of the picture."><i>ARCHED WINDOWS</i></button>
+  </div>
+  <div class="hero-title">
+    <p>For someone who has never been there,</p>
+    <h1><span>what I noticed</span><span>on the streets</span><span>of New York</span></h1>
+  </div>
+  <a class="start" href="#opening">BEGIN ↓</a>
+</section>
+
+      <section class="opening" id="opening">
+        <p class="lede">I walk from Stuy Town to Union Square, then toward Parsons. The distance is small. But every block gives an instruction, offers something to want, or reminds me of somewhere else.</p>
+        <p class="lede">For someone who has never been here, I am not trying to explain all of New York. I am trying to show how it slowly becomes legible.</p>
+      </section>
+
+      <section class="word-field" aria-label="Interactive city words">
+        <p class="eyebrow">TOUCH THE WORDS / THEY ARE NOT ONLY SIGNS</p>
+        <button class="field-word blue" data-note="Echo: something here answers a memory from elsewhere.">ECHO</button>
+        <button class="field-word red" data-note="Desire: a cup of fruit, a warm cart, a thing already within reach.">WANT</button>
+        <button class="field-word yellow" data-note="Signal: not a language lesson, but a way to keep moving with everyone else.">WAIT</button>
+        <button class="field-word green" data-note="Trace: the city keeps the marks of everyone who passed before you.">TRACE</button>
+        <p class="field-prompt">click / drag / let the words move around</p>
+      </section>
+
+<section class="scene blue-scene" id="route">
+<div class="stage" data-scene="echoes" data-label="ECHOES / STUY TOWN">
+<img class="stage-bg" src="photos/oval-study-stuyvesant-town-jeh-bg.jpg" alt="" aria-hidden="true" />
+<div class="frame" style="--ar:1.5000">
+<img src="photos/oval-study-stuyvesant-town-jeh-full.jpg" alt="Oval Study, Stuyvesant Town" />
+<button class="tag" style="left:25%;top:17%;--w:50%;--h:31%;--c:#17aee6" data-steps="0" data-note="Stuyvesant Town is a planned neighborhood. Even the bricks line up."><i>BRICK</i></button>
+<button class="tag" style="left:63.1%;top:46.5%;--w:14.5%;--h:7.5%;--c:#17aee6" data-steps="1" data-note="A sign reads OVAL STUDY. In a city of signs, this one just says: sit down."><i>OVAL STUDY</i></button>
+<button class="tag" style="left:51.2%;top:76.8%;--w:56%;--h:20%;--c:#17aee6" data-steps="1" data-note="Behind the glass, people work quietly. From outside it looks like an aquarium."><i>PEOPLE INSIDE</i></button>
+<button class="tag" style="left:52.6%;top:80%;--w:6%;--h:28%;--c:#17aee6" data-steps="2" data-note="A rack of magazines standing right at the glass."><i>MAGAZINE RACK</i></button>
+<button class="tag" style="left:91.8%;top:85%;--w:16%;--h:19%;--c:#17aee6" data-steps="2" data-note="White benches outside. The lawns feel like a pause before the street begins."><i>BENCH</i></button>
+<button class="tag" style="left:95.6%;top:19%;--w:8.7%;--h:38%;--c:#17aee6" data-steps="2" data-note="Leaves at the edge of the frame. The route starts under trees."><i>TREE</i></button>
+</div>
+</div>
+<div class="steps">
+<article class="step" data-step="0" data-side="right"><div class="step-box"><p class="eyebrow">01 / ECHOES / STUY TOWN</p><h2>First, you have to notice what feels almost familiar.</h2></div></article>
+<article class="step" data-step="1" data-side="left"><div class="step-box"><p>Brick towers, a glass room, people sitting quietly inside it. It is not my hometown, but it gives me a quiet place to begin comparing.</p></div></article>
+<article class="step" data-step="2" data-side="left"><div class="step-box dark"><p class="script blue">The same gesture, in a different language.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.731579%2C-73.979977&heading=220&pitch=0&fov=80">OPEN THIS PLACE IN STREET VIEW ↗</a></div></article>
+</div>
+</section>
+
+      <section class="interlude blue-bg"><div class="interlude-word" data-draggable>ECHOES</div><p>Some things arrive with a memory attached.</p><small>drag the word</small></section>
+
+<section class="scene red-scene" >
+<div class="stage" data-scene="desire" data-label="DESIRE / 1ST AVENUE">
+<img class="stage-bg" src="photos/fruit-stand-116-st-off-2d-av-jeh-bg.jpg" alt="" aria-hidden="true" />
+<div class="frame" style="--ar:1.5833">
+<img src="photos/fruit-stand-116-st-off-2d-av-jeh-full.jpg" alt="Fruit stand, 116th St off 2nd Av" />
+<button class="tag" style="left:41%;top:35.2%;--w:9.7%;--h:7.7%;--c:#ee4d50" data-steps="0" data-note="Apples sitting open in their boxes. Nothing between you and wanting one."><i>APPLES</i></button>
+<button class="tag" style="left:51.9%;top:32.6%;--w:10.5%;--h:6%;--c:#ee4d50" data-steps="0" data-note="Bananas, some still in their bags: breakfast for someone already walking."><i>BANANAS</i></button>
+<button class="tag" style="left:54.1%;top:52.8%;--w:11.7%;--h:6.5%;--c:#ee4d50" data-steps="0" data-note="Oranges are the loudest color on the whole block."><i>ORANGES</i></button>
+<button class="tag" style="left:13.3%;top:57.2%;--w:14%;--h:7%;--c:#ee4d50" data-steps="1" data-note="Pineapples sit on the pavement in their boxes. Here, a shop can be a stack of cartons."><i>PINEAPPLES</i></button>
+<button class="tag" style="left:27.8%;top:74.3%;--w:19%;--h:18%;--c:#ee4d50" data-steps="1" data-note="A stand made of cartons and crates. It looks like it could be packed up in minutes."><i>CARDBOARD</i></button>
+<button class="tag" style="left:96.3%;top:38.4%;--w:7.4%;--h:33%;--c:#ee4d50" data-steps="2" data-note="Someone walks past without stopping. Wanting is not the same as buying."><i>PASSERBY</i></button>
+</div>
+</div>
+<div class="steps">
+<article class="step" data-step="0" data-side="left"><div class="step-box"><p class="eyebrow">02 / DESIRE / 1ST AVENUE</p><h2>Then, the street offers you a small, immediate wish.</h2></div></article>
+<article class="step" data-step="1" data-side="right"><div class="step-box"><p>Fruit is stacked before you have decided you are hungry. Its colors sit at the edge of the sidewalk, already out, already convenient.</p></div></article>
+<article class="step" data-step="2" data-side="left"><div class="step-box dark"><p class="script red">Wanting can be a way to belong.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.730898%2C-73.980826&heading=290&pitch=0&fov=80">SEE THE REAL CORNER ON MY ROUTE (1ST AVE) IN STREET VIEW ↗</a></div></article>
+</div>
+</section>
+
+      <section class="interlude red-bg"><div class="interlude-word" data-draggable>DESIRE</div><p>A city is full of things that are ready before you are.</p><small>drag the word</small></section>
+
+<section class="scene yellow-scene" >
+<div class="stage" data-scene="signals" data-label="SIGNALS / E 14 STREET">
+<img class="stage-bg" src="photos/cycling-signals-union-square-4th-ave-and-14th-st-bg.jpg" alt="" aria-hidden="true" />
+<div class="frame" style="--ar:1.3333">
+<img src="photos/cycling-signals-union-square-4th-ave-and-14th-st-full.jpg" alt="Cycling Signals @ Union Square; 4th Ave and 14th St" />
+<button class="tag" style="left:11.4%;top:25.2%;--w:14.8%;--h:19.2%;--c:#f3d149" data-steps="0" data-note="A pause can be a rule, a rhythm, or simply a red hand."><i>STOP HAND</i></button>
+<button class="tag in" style="left:21.2%;top:5.8%;--w:10%;--h:11.5%;--c:#f3d149" data-steps="0" data-note="Even the bicycles get their own tiny light."><i>BIKE SIGNAL</i></button>
+<button class="tag" style="left:37.9%;top:76.4%;--w:17.3%;--h:13.5%;--c:#f3d149" data-steps="1" data-note="The city is always specific about what it allows."><i>CROSSWALK</i></button>
+<button class="tag" style="left:50.6%;top:79.5%;--w:2.8%;--h:15%;--c:#f3d149" data-steps="1" data-note="White posts hold the bike lane in place. The street is drawn with paint and plastic."><i>BOLLARD</i></button>
+<button class="tag" style="left:88.3%;top:63.8%;--w:23.5%;--h:17%;--c:#f3d149" data-steps="1" data-note="A yellow cab: the city&#x27;s most reliable moving sign."><i>TAXI</i></button>
+<button class="tag" style="left:46%;top:63%;--w:11.5%;--h:8.3%;--c:#f3d149" data-steps="2" data-note="People gather at the curb, waiting together. A crowd is also a signal."><i>CROWD</i></button>
+<button class="tag" style="left:47%;top:53%;--w:3%;--h:7.7%;--c:#f3d149" data-steps="2" data-note="Far away, another light is already green. There is always another one to read."><i>ANOTHER LIGHT</i></button>
+</div>
+</div>
+<div class="steps">
+<article class="step" data-step="0" data-side="right"><div class="step-box"><p class="eyebrow">03 / SIGNALS / E 14 STREET</p><h2>Then, the city teaches you when to move.</h2></div></article>
+<article class="step" data-step="1" data-side="left"><div class="step-box"><p>A red hand says stop. A tiny bicycle says go. The numbers count down, the crowd begins to cross, and eventually I stop looking for a green light.</p></div></article>
+<article class="step" data-step="2" data-side="right"><div class="step-box dark"><p class="script yellow">The street speaks before anyone does.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.733294%2C-73.989043&heading=270&pitch=0&fov=80">OPEN THIS PLACE IN STREET VIEW ↗</a></div></article>
+</div>
+</section>
+
+      <section class="interlude yellow-bg"><div class="interlude-word" data-draggable>SIGNALS</div><p>Instructions are everywhere, until they become invisible.</p><small>drag the word</small></section>
+
+<section class="scene green-scene" >
+<div class="stage" data-scene="traces" data-label="TRACES / UNION SQUARE">
+<img class="stage-bg" src="photos/con-ed-steam-stack-7th-ave-and-20th-street-from-north-bg.jpg" alt="" aria-hidden="true" />
+<div class="frame" style="--ar:0.7079">
+<img src="photos/con-ed-steam-stack-7th-ave-and-20th-street-from-north-full.jpg" alt="Con Ed steam stack, 7th Ave and 20th Street" />
+<button class="tag" style="left:54.7%;top:21%;--w:55%;--h:42%;--c:#66a84e" data-steps="0" data-note="Steam is the city saying there is another city beneath the sidewalk."><i>STEAM</i></button>
+<button class="tag" style="left:33.9%;top:28%;--w:22.6%;--h:38%;--c:#66a84e" data-steps="0" data-note="A tall tower in the haze behind the stack. The steam rises toward it."><i>TOWER</i></button>
+<button class="tag" style="left:48.9%;top:59.8%;--w:9%;--h:34%;--c:#66a84e" data-steps="1" data-note="Orange and white stripes, so nobody can say they did not see it."><i>STACK</i></button>
+<button class="tag" style="left:51.6%;top:82.6%;--w:27%;--h:13%;--c:#66a84e" data-steps="1" data-note="Even the warning is just an arrow. Nothing here explains itself."><i>ARROW</i></button>
+<button class="tag" style="left:10.9%;top:70.4%;--w:14.5%;--h:5.5%;--c:#66a84e" data-steps="2" data-note="A cab waits at the far end of the block. The stack does not move for it."><i>TAXI</i></button>
+<button class="tag" style="left:86%;top:72.3%;--w:28%;--h:18%;--c:#66a84e" data-steps="2" data-note="A white van parks right beside it. The stack is just another part of the curb."><i>VAN</i></button>
+</div>
+</div>
+<div class="steps">
+<article class="step" data-step="0" data-side="left"><div class="step-box"><p class="eyebrow">04 / TRACES / UNION SQUARE</p><h2>Finally, you learn to see what the city leaves behind.</h2></div></article>
+<article class="step" data-step="1" data-side="right"><div class="step-box"><p>Steam rises from a striped stack in the street. An arrow on the barrier, a parked van, a cab at the end of the block: traces do not ask for attention, but they are how a route becomes yours.</p></div></article>
+<article class="step" data-step="2" data-side="left"><div class="step-box dark"><p class="script green">The street is always breathing underneath.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.735953%2C-73.990285&heading=40&pitch=0&fov=80">SEE THE REAL CORNER ON MY ROUTE (UNION SQUARE) IN STREET VIEW ↗</a></div></article>
+</div>
+</section>
+
+<section class="scene ending-scene" >
+<div class="stage" data-scene="end" data-label="UNION SQUARE → PARSONS">
+<img class="stage-bg" src="photos/union-square-chess-with-spectators-bg.jpg" alt="" aria-hidden="true" />
+<div class="frame" style="--ar:1.5000">
+<img src="photos/union-square-chess-with-spectators-full.jpg" alt="Union Square chess with spectators" />
+<button class="tag" style="left:56.3%;top:19%;--w:46%;--h:38%;--c:#ee4d50" data-steps="0" data-note="Strangers standing with their arms crossed, reading the board together."><i>SPECTATORS</i></button>
+<button class="tag" style="left:64.4%;top:72.3%;--w:36.7%;--h:21.8%;--c:#ee4d50" data-steps="1" data-note="A street-corner game with an audience who just stopped walking."><i>BOARD</i></button>
+<button class="tag" style="left:68.3%;top:76.2%;--w:10%;--h:7.7%;--c:#ee4d50" data-steps="1" data-note="A timer beside the board. Even a game in the open air keeps time."><i>TIMER</i></button>
+</div>
+</div>
+<div class="steps">
+<article class="step" data-step="0" data-side="left"><div class="step-box"><p class="eyebrow">UNION SQUARE → PARSONS</p><h2>New York is not a single picture.</h2></div></article>
+<article class="step" data-step="1" data-side="left"><div class="step-box dark"><p>It is a sequence of things you learn how to read.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.735246%2C-73.994630&heading=180&pitch=0&fov=80">ARRIVE AT PARSONS IN STREET VIEW ↗</a></div></article>
+</div>
+</section>
+
+
+
+      <section class="wall" id="notes">
+        <p class="eyebrow">NOTES LEFT ON THIS WALK</p>
+        <h2>What did this remind <em data-draggable>you</em> of?</h2>
+        <div class="wall-notes" aria-live="polite"></div>
+        <div class="wall-prompts" role="group" aria-label="Starters">
+          <button type="button" class="prompt blue" data-c="blue" data-start="This looked like ">This looked like…</button>
+          <button type="button" class="prompt red" data-c="red" data-start="I wanted ">I wanted…</button>
+          <button type="button" class="prompt yellow" data-c="yellow" data-start="I waited for ">I waited for…</button>
+          <button type="button" class="prompt green" data-c="green" data-start="Someone left ">Someone left…</button>
+        </div>
+        <p class="wall-empty">pick a starter, or write your own</p>
+        <div class="wall-actions"><button type="button" class="wall-open">LEAVE A NOTE ✎</button><button type="button" class="wall-clear">CLEAR MY NOTES</button></div>
+      </section>
+    </main>
+    <footer><span>WHAT I NOTICED ON THE STREETS OF NEW YORK</span><small class="credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:East_14th_Street_%26_4th_Avenue.jpg" target="_blank" rel="noopener">aismallard</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Oval_Study_Stuyvesant_Town_jeh.jpg" target="_blank" rel="noopener">Jim.henderson</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Fruit_stand_116_St_off_2d_Av_jeh.jpg" target="_blank" rel="noopener">Jim.henderson</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Cycling_Signals_%40_Union_Square%3B_4th_Ave_and_14th_St.jpg" target="_blank" rel="noopener">DanTD</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Con_Ed_steam_stack_7th_Ave_and_20th_Street_from_north.jpg" target="_blank" rel="noopener">Beyond My Ken</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Union_Square_chess_with_spectators.jpg" target="_blank" rel="noopener">Yanping Nora Soong</a> (CC BY-SA 3.0), via Wikimedia Commons. Beijing photos are my own.</small></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+/* ---------- type system (same as the book) ----------
+   title: PP Editorial New Ultrabold, uppercase (35) | subtitle: Ultralight, uppercase (12) | body: Ultralight, lowercase/sentence case (12) | script: PP Playground Medium (35)
+   Put the font files in /fonts (see fonts/README.txt). If they are missing, the page falls back to a similar serif. */
+@font-face{font-family:"PP Editorial New";font-weight:200;font-style:normal;src:local("PP Editorial New Ultralight"),local("PPEditorialNew-Ultralight"),url("fonts/PPEditorialNew-Ultralight.woff2") format("woff2"),url("fonts/PPEditorialNew-Ultralight.otf") format("opentype")}
+@font-face{font-family:"PP Editorial New";font-weight:200;font-style:italic;src:local("PP Editorial New Ultralight Italic"),local("PPEditorialNew-UltralightItalic"),url("fonts/PPEditorialNew-UltralightItalic.woff2") format("woff2"),url("fonts/PPEditorialNew-UltralightItalic.otf") format("opentype")}
+@font-face{font-family:"PP Editorial New";font-weight:800;font-style:normal;src:local("PP Editorial New Ultrabold"),local("PPEditorialNew-Ultrabold"),url("fonts/PPEditorialNew-Ultrabold.woff2") format("woff2"),url("fonts/PPEditorialNew-Ultrabold.otf") format("opentype")}
+@font-face{font-family:"PP Editorial New";font-weight:800;font-style:italic;src:local("PP Editorial New Ultrabold Italic"),local("PPEditorialNew-UltraboldItalic"),url("fonts/PPEditorialNew-UltraboldItalic.woff2") format("woff2"),url("fonts/PPEditorialNew-UltraboldItalic.otf") format("opentype")}
+@font-face{font-family:"PP Playground";font-weight:500;font-style:normal;src:local("PP Playground Medium"),local("PPPlayground-Medium"),url("fonts/PPPlayground-Medium.woff2") format("woff2"),url("fonts/PPPlayground-Medium.otf") format("opentype")}
+@font-face{font-family:"PP Playground";font-weight:100;font-style:normal;src:local("PP Playground Thin"),local("PPPlayground-Thin"),url("fonts/PPPlayground-Thin.woff2") format("woff2"),url("fonts/PPPlayground-Thin.otf") format("opentype")}
+@font-face{font-family:"PP Playground";font-weight:300;font-style:normal;src:local("PP Playground Light"),local("PPPlayground-Light"),url("fonts/PPPlayground-Light.woff2") format("woff2"),url("fonts/PPPlayground-Light.otf") format("opentype")}
+:root{--serif:"PP Editorial New","Cormorant Garamond","Times New Roman",Times,FreeSerif,serif;--ink:#101010;--blue:#17aee6;--red:#ee4d50;--yellow:#f3d149;--green:#66a84e;--script:"PP Playground","Italianno","Snell Roundhand",cursive;--t35:clamp(2.1rem,3vw,2.9rem);--t12:clamp(1.02rem,1.15vw,1.12rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-size:18px;font-weight:200}
+
+/* progress + header */
+.reading-progress{position:fixed;z-index:20;top:0;left:0;width:100%;height:4px;background:#ffffff80}
+.reading-progress i{display:block;height:100%;width:0;background:var(--blue)}
+header{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px 24px;color:#fff;mix-blend-mode:difference;font:13.5px var(--serif);letter-spacing:.06em;pointer-events:none}
+header a{color:inherit;text-decoration:none;pointer-events:auto}
+
+/* ---------- full-screen street image: blurred backdrop + contained frame ---------- */
+.stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.5) saturate(1.1);transform:scale(1.16);}
+@property --sc{syntax:'<number>';inherits:true;initial-value:1}
+.frame{--base:translate(-50%,-50%);position:absolute;left:50%;top:50%;transform:var(--base) translateX(var(--tx,0%)) scale(var(--sc,1));transition:transform 2.6s cubic-bezier(.3,.1,.2,1);width:min(100vw,calc(100svh * var(--ar)));aspect-ratio:var(--ar);z-index:1;will-change:transform}
+.hero .frame{transition:none;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{--sc:1}to{--sc:1.045}}
+@media (prefers-reduced-motion:reduce){.frame,.hero .frame{animation:none;transition:none;transform:var(--base)}}
+.frame>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.source{position:absolute;z-index:6;right:14px;bottom:12px;margin:0;max-width:min(560px,calc(100vw - 28px));padding:4px 8px;background:#000000b8;color:#fff;font:12.2px/1.45 var(--serif);letter-spacing:.03em;text-align:right}
+.source a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- annotation boxes (OCR-style) ---------- */
+.tag{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-50%);width:var(--w);height:var(--h);min-width:22px;min-height:22px;padding:0;border:2px solid var(--c);background:transparent;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .45s,background .2s}
+.tag.on{opacity:1;pointer-events:auto}
+.tag:hover,.tag:focus-visible{background:color-mix(in srgb,var(--c) 26%,transparent);outline:none}
+.tag i{position:absolute;left:-2px;bottom:100%;font:400 13.5px/1 var(--serif);letter-spacing:.06em;font-style:normal;white-space:nowrap;background:var(--c);color:#fff;padding:3px 6px 2px}
+.tag.in i{bottom:auto;top:0}
+.yellow-scene .tag i{color:#101010}
+.hero .tag[style*="#f3d149"] i{color:#101010}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:center}
+.wash{position:absolute;inset:0;background:#07101640;pointer-events:none}
+.hero-title{position:relative;z-index:4;width:min(1000px,86vw);text-align:center;padding-bottom:9vh;pointer-events:none}
+.hero-title p{font-size:clamp(.95rem,1.3vw,1.2rem);margin:0 0 18px;text-shadow:0 1px 14px #000}
+.hero h1{margin:0;font-size:clamp(2.4rem,5.6vw,6rem);line-height:.95;letter-spacing:0}
+.hero h1 span{display:table;background:#050505ee;margin:4px auto;padding:.02em .12em;animation:arrive .75s both}
+.hero h1 span:nth-child(2){animation-delay:.13s}
+.hero h1 span:nth-child(3){animation-delay:.26s}
+@keyframes arrive{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero .source{bottom:14px}
+.start{position:absolute;z-index:6;left:20px;bottom:18px;color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px;font:12.2px var(--serif);letter-spacing:.05em}
+
+/* ---------- opening + word field ---------- */
+.opening{width:min(700px,90vw);margin:0 auto;padding:22vh 0}
+.lede{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.22;letter-spacing:-.01em;font-weight:400}
+.lede+.lede{margin-top:45px}
+.word-field{min-height:92vh;padding:10vh 6vw;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(12px,3vw,46px);overflow:hidden;position:relative;background:#111;color:#fff}
+.word-field .eyebrow,.field-prompt{position:absolute;font:13.5px var(--serif);letter-spacing:.06em}
+.word-field .eyebrow{top:25px;left:25px}
+.field-prompt{bottom:25px;right:25px;color:#aaa}
+.field-word{border:0;background:transparent;font:700 clamp(4rem,13vw,14rem) var(--serif);letter-spacing:-.03em;line-height:.8;cursor:grab;transition:transform .25s}
+.field-word:hover{transform:scale(1.08) rotate(-3deg)}
+.field-word.blue{color:var(--blue)}.field-word.red{color:var(--red)}.field-word.yellow{color:var(--yellow)}.field-word.green{color:var(--green)}
+
+/* ---------- scrolly scenes ---------- */
+.scene{position:relative;background:#111}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.steps{position:relative;z-index:5;margin-top:-100svh;pointer-events:none}
+.step{min-height:92svh;display:flex;align-items:center;padding:0 clamp(18px,6vw,90px)}
+.step[data-side="right"]{justify-content:flex-end}
+.step-box{pointer-events:auto;width:min(390px,100%);background:#fff;color:var(--ink);padding:20px 22px 22px;box-shadow:0 12px 34px #0000004d;opacity:.92;transition:opacity .3s,transform .3s}
+.step.is-active .step-box{opacity:1}
+.step-box.dark{background:#101010;color:#fff}
+.step-box .eyebrow{margin:0 0 12px}
+.step-box h2{margin:0;font-size:clamp(1.5rem,2vw,1.85rem);line-height:1.08;letter-spacing:.01em}
+.step-box p{margin:0;font-size:var(--t12);line-height:1.45}
+.eyebrow{font:13.5px var(--serif);letter-spacing:.08em}
+.script{font:500 var(--t35)/1.08 var(--script)!important;line-height:1.08!important;text-transform:none;margin:0 0 20px!important}
+.green{color:#a7ea91}.red{color:#ff8588}.yellow{color:#ffea78}.script.blue{color:#8fdcff}
+.map-link{display:inline-block;color:inherit;border-bottom:1px solid currentColor;text-decoration:none;padding-bottom:5px;font:13.5px var(--serif);letter-spacing:.03em}
+
+/* ---------- interludes ---------- */
+.interlude{height:65vh;display:grid;place-items:center;position:relative;overflow:hidden;text-align:center}
+.interlude-word{position:absolute;font-size:clamp(7rem,19vw,22rem);font-weight:700;letter-spacing:-.03em;line-height:.85;opacity:.35;cursor:grab;user-select:none;touch-action:none}
+.interlude small{position:absolute;bottom:20px;font:12.2px var(--serif);letter-spacing:.06em}
+.interlude p{z-index:1;max-width:520px;padding:0 25px;font-size:clamp(1.6rem,2.8vw,2.6rem);line-height:1.1;letter-spacing:-.01em}
+.blue-bg{background:var(--blue)}.red-bg{background:var(--red)}.yellow-bg{background:var(--yellow)}
+
+/* ---------- footer ---------- */
+footer{display:flex;justify-content:space-between;padding:18px 24px;background:#101010;color:#fff;font:13.5px var(--serif);letter-spacing:.06em;border-top:1px solid #2a2a2a}
+
+/* ---------- cursor, notes, handwriting ---------- */
+.cursor-dot{position:fixed;z-index:30;width:12px;height:12px;border-radius:50%;background:var(--yellow);pointer-events:none;transform:translate(-50%,-50%) scale(0);mix-blend-mode:difference;transition:transform .16s,background .2s}
+.word-note{position:fixed;z-index:25;max-width:min(340px,76vw);padding:18px;background:#fff;color:#101010;border:2px solid #101010;font-size:1.15rem;line-height:1.3;box-shadow:8px 8px 0 var(--yellow);animation:note-in .28s both}
+.word-note button{display:block;margin:13px 0 0 auto;border:0;background:none;font:13.5px var(--serif);cursor:pointer}
+@keyframes note-in{from{opacity:0;transform:scale(.85) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(-2deg)}}
+.handwritten-layer{position:fixed;z-index:4;inset:0;pointer-events:none;overflow:hidden}
+.memory{position:absolute;margin:0;width:clamp(130px,17vw,250px);background:#fff;padding:7px 7px 6px;box-shadow:0 10px 28px #00000066;animation:memory 3.2s ease forwards}
+.memory img{display:block;width:100%;height:auto}
+.memory figcaption{margin:5px 0 0;font:10.8px/1.4 var(--serif);letter-spacing:.03em;color:#555}
+@keyframes memory{0%{opacity:0;transform:translateY(18px) scale(.92) rotate(var(--r))}12%,80%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r))}100%{opacity:0;transform:translateY(-14px) scale(1.03) rotate(var(--r))}}
+.bloom{position:absolute;max-width:48vw;font:500 clamp(2.3rem,4.4vw,5rem) var(--script);line-height:1;text-transform:none;animation:bloom 4.8s ease forwards;mix-blend-mode:screen}
+@keyframes bloom{0%{opacity:0;transform:scale(.5) rotate(-7deg)}12%,72%{opacity:.96;transform:scale(1) rotate(2deg)}100%{opacity:0;transform:scale(1.16) rotate(6deg)}}
+
+
+/* ---------- visitor notes ---------- */
+.note-fab{position:fixed;z-index:15;right:0;top:42%;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 8px;border:2px solid #101010;border-right:0;background:#fff;color:#101010;font:13.5px var(--serif);letter-spacing:.08em;cursor:pointer;box-shadow:-4px 4px 0 var(--yellow);transition:transform .2s,box-shadow .2s}
+.note-fab:hover{box-shadow:-7px 7px 0 var(--yellow)}
+.note-panel{position:fixed;z-index:16;right:54px;top:42%;transform:translateY(-50%);width:min(320px,calc(100vw - 80px));padding:18px;background:#fff;color:#101010;border:2px solid #101010;box-shadow:8px 8px 0 var(--yellow);animation:note-in .28s both}
+.note-panel[hidden],.note-toast[hidden]{display:none}
+.note-panel .eyebrow{margin:0 0 10px}
+.note-panel textarea{width:100%;resize:none;border:1px solid #101010;padding:10px;font:400 1.1rem/1.3 var(--serif);background:#fafafa;color:#101010}
+.note-panel textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.note-colors{display:flex;gap:12px;margin:12px 0 4px}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{display:block;width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid #fff;outline:2px solid transparent;cursor:pointer;transition:transform .15s}
+.sw input:checked+i{outline-color:#101010;transform:scale(1.12)}
+.sw.blue{--c:var(--blue)}.sw.red{--c:var(--red)}.sw.yellow{--c:var(--yellow)}.sw.green{--c:var(--green)}
+.note-hint{margin:8px 0 0;font:13.5px/1.5 var(--serif);color:#555}
+.note-actions{display:flex;justify-content:space-between;margin-top:14px}
+.note-actions button{border:0;background:none;font:13.5px var(--serif);letter-spacing:.05em;cursor:pointer;color:#101010}
+.note-actions button[type=submit]{background:#101010;color:#fff;padding:9px 12px}
+.note-toast{position:fixed;z-index:18;left:50%;top:56px;transform:translateX(-50%);padding:9px 14px;background:#101010;color:#fff;font:13.5px var(--serif);letter-spacing:.05em;max-width:92vw;text-align:center}
+body.placing,body.placing *{cursor:crosshair!important}
+body.placing .note-fab{display:none}
+.visitor-note{position:absolute;z-index:3;transform:translate(-50%,-50%) rotate(var(--r,-2deg));max-width:42vw;font:500 clamp(2rem,3.4vw,3.2rem) var(--script),"Songti SC",serif;line-height:1;text-transform:none;text-align:center;text-shadow:0 1px 14px #000c,0 0 3px #0009;pointer-events:none;animation:note-appear .7s both}
+@keyframes note-appear{from{opacity:0;filter:blur(14px);transform:translate(-50%,-50%) scale(1.5) rotate(var(--r,-2deg))}to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1) rotate(var(--r,-2deg))}}
+.wall{background:#101010;color:#fff;padding:110px clamp(20px,6vw,90px) 90px;text-align:center}
+.wall h2{margin:16px auto 36px;font-size:clamp(2.2rem,4.4vw,4.4rem);line-height:1.02;letter-spacing:0;max-width:900px}
+.wall h2 em{font-style:normal;color:#fff}
+.wall-notes{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:center;max-width:1100px;margin:0 auto}
+.wall-note{margin:0;max-width:320px}
+.wall-note .t{display:block;font:500 var(--t35) var(--script),"Songti SC",serif;line-height:1.05;text-transform:none}
+.wall-note small{display:block;margin-top:6px;font:12.2px var(--serif);letter-spacing:.06em;color:#8a8a8a}
+.wall-empty{font:14.9px var(--serif);color:#8a8a8a;margin:0}
+.wall.has-notes .wall-empty{display:none}
+.wall-actions{margin-top:40px;display:flex;gap:26px;justify-content:center}
+.wall-actions button{border:0;background:none;color:#fff;font:13.5px var(--serif);letter-spacing:.06em;border-bottom:1px solid currentColor;padding:0 0 5px;cursor:pointer}
+.wall-actions .wall-clear{color:#8a8a8a}
+
+@media (max-aspect-ratio:1/1){.note-fab{top:34%}.note-panel{top:34%;right:46px}}
+
+/* ---------- portrait / mobile: image on top, text box at the bottom ---------- */
+@media (max-aspect-ratio:1/1){
+  .frame{--base:translateX(-50%);top:11svh;width:min(100vw,calc(56svh * var(--ar)))}
+  .step{align-items:flex-end;padding-bottom:7svh;min-height:100svh}
+  .step[data-side="right"]{justify-content:flex-start}
+  .step-box{width:100%;padding:16px 18px 18px}
+  .tag i{font-size:11px;padding:2px 4px 1px}
+  .hero-title{padding-bottom:7vh}
+  .hero .source{display:none}
+}
+@media(max-width:700px){
+  header{padding:15px 14px;font-size:11px}
+  .hero-title{width:94vw}
+  .hero h1{font-size:clamp(2.6rem,12vw,4.4rem)}
+  .hero-title p{font-size:1rem}
+  .opening{padding:17vh 0}
+  .lede{font-size:1.55rem}
+  .interlude{height:52vh}
+  .interlude-word{font-size:7.5rem}
+  .interlude p{font-size:1.6rem}
+  .source{font-size:11px;right:8px;bottom:8px}
+  footer{padding:14px;font-size:11px}
+}
+
+
+/* ---------- type roles (override) ---------- */
+/* title: Ultrabold, uppercase */
+.hero h1,.step-box h2,.wall h2,.field-word,.interlude-word{font-weight:800;text-transform:uppercase}
+/* subtitle / labels: Ultralight, uppercase */
+.hero-title p,header,.eyebrow,.word-field .eyebrow,.field-prompt,.start,.source,.map-link,.tag i,.interlude small,.note-fab,.note-toast,.note-actions button,.word-note button,.wall small,.wall-empty,footer,.memory figcaption,.note-hint{font-weight:200;text-transform:uppercase;letter-spacing:.1em}
+.hero-title p{letter-spacing:.14em}
+/* body: Ultralight, sentence case */
+.step-box p,.interlude p,.lede,.word-note,.note-panel textarea,.opening{font-weight:200;text-transform:none;letter-spacing:0}
+.step-box p.eyebrow{font-weight:200;text-transform:uppercase;letter-spacing:.1em}
+.step-box p.script{font-weight:500}
+.note-panel textarea{font-size:var(--t12)}
+.word-note{font-size:var(--t12)}
+
+
+/* ---------- hover: the photo near the cursor fades and slips like a memory ---------- */
+.recall{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .7s ease;overflow:hidden;
+  -webkit-mask-image:radial-gradient(circle var(--rr,220px) at var(--mx,50%) var(--my,50%),#000 0,#000 38%,transparent 100%);
+  mask-image:radial-gradient(circle var(--rr,220px) at var(--mx,50%) var(--my,50%),#000 0,#000 38%,transparent 100%)}
+.recall.on{opacity:1}
+.recall i,.recall b{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+.recall i{filter:grayscale(.8) sepia(.28) contrast(.68) brightness(1.28) blur(2.4px)}
+.recall b{opacity:.92;filter:grayscale(.55) sepia(.3) contrast(.85) brightness(1.1) blur(.8px);transform:translate(var(--ex,12px),var(--ey,-6px));clip-path:polygon(0 30%,100% 30%,100% 36%,0 36%)}
+@media (hover:none){.recall{display:none}}
+
+/* ---------- notes wall: a pinboard of sticky notes ---------- */
+.wall{position:relative;overflow:hidden;background:#101010 radial-gradient(circle at 12% 18%,#17aee633 0,transparent 32%),radial-gradient(circle at 88% 22%,#ee4d5033 0,transparent 30%),radial-gradient(circle at 20% 90%,#f3d14933 0,transparent 30%),radial-gradient(circle at 85% 88%,#66a84e33 0,transparent 32%)}
+.wall h2 em{display:inline-block;cursor:grab;transition:transform .3s cubic-bezier(.3,1.6,.5,1),color .3s;touch-action:none;user-select:none}
+
+.wall-prompts{display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center;margin:0 auto 14px;max-width:900px}
+.prompt{--c:var(--blue);border:0;color:#101010;background:var(--c);padding:16px 22px 18px;font:500 clamp(1.7rem,2.4vw,2.3rem)/1 var(--script);text-transform:none;letter-spacing:0;cursor:pointer;box-shadow:0 10px 24px #0007;transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.prompt.red{--c:var(--red);--r:-3deg}.prompt.blue{--r:2.5deg}.prompt.yellow{--c:var(--yellow);--r:-1.5deg}.prompt.green{--c:var(--green);--r:3deg}
+.prompt:hover,.prompt:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.06);outline:none}
+.wall-notes{margin:46px auto 0;gap:30px 34px}
+.wall-note{--c:var(--blue);position:relative;max-width:300px;padding:30px 22px 16px;background:var(--c);color:#101010;box-shadow:0 14px 30px #0008;transform:rotate(var(--r,0deg));cursor:grab;touch-action:none;user-select:none;animation:stick .6s cubic-bezier(.3,1.5,.5,1) both}
+.wall-note::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:#ffffffa6}
+.wall-note .t{color:#101010!important;font-size:clamp(1.9rem,2.6vw,2.4rem)}
+.wall-note small{color:#101010b0}
+@keyframes stick{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--r,0deg) + 14deg)) scale(1.2)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@media (prefers-reduced-motion:reduce){.wall-note{animation:none}}
+
+/* YOU drifts in and out of focus, like a memory; it sharpens when you touch it */
+.wall h2 em{animation:focus 5.5s ease-in-out infinite;text-shadow:0 0 0 #fff}
+@keyframes focus{0%,100%{filter:blur(0);opacity:1}50%{filter:blur(7px);opacity:.55}}
+.wall h2 em:hover,.wall h2 em:active{animation:none;filter:blur(0);opacity:1;transform:rotate(-4deg) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.wall h2 em{animation:none;filter:blur(2px)}}
+
+/* walking in */
+.frame.walking-in>img{animation:walkin 1.1s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes walkin{to{filter:blur(18px) brightness(1.15);transform:scale(1.35)}}
+.walk-veil{position:absolute;inset:0;z-index:5;pointer-events:none;background:#fff;opacity:0;animation:veil 1.1s ease-in forwards}
+@keyframes veil{60%{opacity:0}to{opacity:.85}}
+.field-word{will-change:translate,rotate}
+
+footer{flex-wrap:wrap;gap:8px 24px}
+footer .credits{flex:1 1 100%;font:11px/1.6 var(--serif);letter-spacing:.04em;color:#8a8a8a;text-transform:none}
+footer .credits a{color:#b5b5b5}
